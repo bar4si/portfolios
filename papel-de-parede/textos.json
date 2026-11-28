@@ -1,0 +1,32 @@
+{
+  "titulo": "Papel de",
+  "titulo_italico": "Parede",
+  "subtitulo": "Fotografias para a sua tela",
+  "baixar": true,
+  "capa": {
+    "foto": "20261101-3Q3A6068-500px",
+    "chamada": "Papéis de parede · 2026",
+    "autor": "Bruno Roth"
+  },
+  "fotos": {
+    "20261101-3Q3A6068-500px": {
+      "titulo": "Vale",
+      "legenda": "O rio corre entre coxilhas e araucárias.",
+      "arquivo": "bruno-roth-vale"
+    },
+    "20261101-3Q3A6104-500px": {
+      "titulo": "Contraluz",
+      "legenda": "O sol acende o rio na curva do campo.",
+      "arquivo": "bruno-roth-contraluz"
+    },
+    "20261102-3Q3A6203-500px": {
+      "titulo": "Cânion",
+      "legenda": "A mata desce pelas encostas até o fundo do cânion.",
+      "arquivo": "bruno-roth-canion"
+    }
+  },
+  "final": {
+    "texto": "Uso pessoal, livre. Para outros usos, fale comigo.",
+    "instagram": "brunofroth"
+  }
+}

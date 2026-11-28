@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Papel de Parede — Bruno Roth</title>
+<style>
+:root{
+  --bg:#0a0a0a; --ink:#ece9e2; --mute:#8f8c85; --faint:#6a6761; --line:#262523;
+  --serif:"Palatino Linotype","Book Antiqua",Palatino,"Iowan Old Style",Georgia,serif;
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif)}
+body{-webkit-font-smoothing:antialiased;min-height:100vh;padding:clamp(2.5rem,9vh,7rem) clamp(1.25rem,6vw,7rem)}
+.lab{font-family:var(--sans);font-size:clamp(.68rem,.8vw,.85rem);letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
+a{color:inherit}
+
+header{border-bottom:1px solid var(--line);padding-bottom:clamp(1.5rem,4vh,3rem);margin-bottom:clamp(2rem,6vh,4.5rem)}
+.volta{display:inline-block;text-transform:none;letter-spacing:.2em;color:var(--ink);text-decoration:none;opacity:.75;margin-bottom:clamp(1.5rem,5vh,3.5rem)}
+.volta:hover,.volta:focus-visible{opacity:1}
+h1{font-size:clamp(2.8rem,9vw,7.5rem);font-weight:400;line-height:.95;letter-spacing:-.025em;margin:.25em 0 0}
+h1 em{color:#bdb9b0}
+.sub{font-size:clamp(1.1rem,2vw,1.7rem);font-style:italic;color:var(--mute);margin:1.1rem 0 0}
+
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:1.25rem 1rem;margin:0 0 clamp(2.5rem,7vh,5rem)}
+.minis a{display:block;min-width:0;text-decoration:none}
+.minis figure{margin:0 0 .6rem;aspect-ratio:16/9;overflow:hidden;background:#111}
+.minis img{display:block;width:100%;height:100%;object-fit:cover;opacity:.8;transition:opacity .3s}
+.minis a:hover img,.minis a:focus-visible img{opacity:1}
+.minis a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.minis .lab{font-size:.62rem;letter-spacing:.2em;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.minis b{font-weight:400;color:var(--ink)}
+
+.papel{margin:0 0 clamp(3rem,9vh,6rem);scroll-margin-top:1.5rem}
+.papel figure{margin:0;background:#111;overflow:hidden}
+.papel img{display:block;width:100%;height:auto}
+.papel .pe{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem 2.5rem;flex-wrap:wrap;padding-top:clamp(1rem,2.5vh,1.75rem)}
+.papel .tx{flex:1;min-width:min(100%,16rem)}
+.papel h2{font-size:clamp(1.7rem,3.4vw,2.8rem);font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:.5rem 0 .5rem}
+.papel p{font-size:clamp(1rem,1.4vw,1.25rem);font-style:italic;line-height:1.45;color:#c9c5bd;margin:0;max-width:34rem}
+.baixar{flex:none;display:inline-flex;align-items:center;gap:.9em;font-family:var(--sans);font-size:clamp(.72rem,.85vw,.88rem);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--ink);border:1px solid var(--faint);padding:1.05em 1.5em;transition:background .25s,color .25s,border-color .25s}
+.baixar svg{width:1.1em;height:1.1em;flex:none}
+.baixar small{font-size:inherit;color:var(--mute);transition:color .25s}
+.baixar:hover,.baixar:focus-visible{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.baixar:hover small,.baixar:focus-visible small{color:#4a4844}
+.baixar:focus-visible,.volta:focus-visible{outline:2px solid #fff;outline-offset:4px}
+
+footer{border-top:1px solid var(--line);padding-top:clamp(1.5rem,4vh,2.5rem);display:flex;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap}
+footer p{margin:0;font-style:italic;color:var(--mute);font-size:1rem}
+footer .lab a{text-decoration:none;color:var(--ink);opacity:.75}
+footer .lab a:hover,footer .lab a:focus-visible{opacity:1}
+
+@media (max-width:40rem){.baixar{width:100%;justify-content:center}.minis{grid-template-columns:repeat(3,1fr);gap:1rem .6rem}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){.baixar,.baixar small,.minis img{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="lab volta" href="../index.html">&#8592; Portfólios</a>
+  <div class="lab" id="chamada"></div>
+  <h1 id="titulo"></h1>
+  <p class="sub" id="sub"></p>
+</header>
+<nav class="minis" id="minis" aria-label="Fotos"></nav>
+<main id="lista"></main>
+<footer>
+  <p id="final"></p>
+  <div class="lab" id="autor"></div>
+</footer>
+<script>
+/*__IMGS__*/
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SETA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>';
+document.title=`${T.titulo} ${T.titulo_italico} — ${T.capa.autor}`;
+document.getElementById('chamada').textContent=T.capa.chamada;
+document.getElementById('titulo').innerHTML=`${e(T.titulo)} <em>${e(T.titulo_italico)}</em>`;
+document.getElementById('sub').textContent=T.subtitulo;
+document.getElementById('final').textContent=T.final.texto;
+document.getElementById('autor').innerHTML=`${e(T.capa.autor)} · <a href="https://www.instagram.com/${e(T.final.instagram)}/">@${e(T.final.instagram)}</a>`;
+const chaves=Object.keys(T.fotos);
+if(chaves.length>1)document.getElementById('minis').innerHTML=chaves.map((k,i)=>{
+  const f=T.fotos[k],n=String(i+1).padStart(2,'0');
+  return `<a href="#foto-${i+1}"><figure><img src="${f.mini}" alt=""></figure><span class="lab">${n} · <b>${e(f.titulo)}</b></span></a>`;}).join('');
+else document.getElementById('minis').remove();
+document.getElementById('lista').innerHTML=chaves.map((k,i)=>{
+  const f=T.fotos[k],n=String(i+1).padStart(2,'0');
+  return `<article class="papel" id="foto-${i+1}">
+  <figure><img src="${IMG[k]}" width="${f.largura}" height="${f.altura}" alt="${e(f.titulo)}: ${e(f.legenda)}"></figure>
+  <div class="pe">
+    <div class="tx"><div class="lab">${n} / ${String(chaves.length).padStart(2,'0')}</div><h2>${e(f.titulo)}</h2><p>${e(f.legenda)}</p></div>
+    <a class="baixar" href="${e(f.baixar)}" download>${SETA}<span>Baixar</span><small>${f.largura} × ${f.altura}</small></a>
+  </div>
+</article>`;}).join('');
+</script>
+</body>
+</html>
