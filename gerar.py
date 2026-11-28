@@ -63,6 +63,9 @@ def foto(pasta, chave, altura, qualidade=82):
 def papel(pasta, chave, nome):
     """Grava papeis/<nome>-<largura>x<altura>.jpg, o arquivo que o visitante baixa."""
     im, icc = abrir(pasta, chave, ALTURA_MAX)
+    sobra = im.width - round(im.height * 16 / 9)
+    if 0 < sobra <= 2:  # o arredondamento deixou 3841 de largura: corta para 16:9 exato
+        im = im.crop((sobra // 2, 0, sobra // 2 + im.width - sobra, im.height))
     os.makedirs(os.path.join(pasta, PASTA_PAPEIS), exist_ok=True)
     arquivo = f"{PASTA_PAPEIS}/{nome}-{im.width}x{im.height}.jpg"
     extras = {"icc_profile": icc} if icc else {}
