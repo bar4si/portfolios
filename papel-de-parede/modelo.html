@@ -88,7 +88,7 @@ else document.getElementById('minis').remove();
 document.getElementById('lista').innerHTML=chaves.map((k,i)=>{
   const f=T.fotos[k],n=String(i+1).padStart(2,'0');
   return `<article class="papel" id="foto-${i+1}">
-  <figure><img src="${IMG[k]}" width="${f.largura}" height="${f.altura}" alt="${e(f.titulo)}: ${e(f.legenda)}"></figure>
+  <figure><img src="${e(f.previa)}"${i?' loading="lazy"':''} width="${f.largura}" height="${f.altura}" alt="${e(f.titulo)}: ${e(f.legenda)}"></figure>
   <div class="pe">
     <div class="tx"><div class="lab">${n} / ${String(chaves.length).padStart(2,'0')}</div><h2>${e(f.titulo)}</h2><p>${e(f.legenda)}</p></div>
     <a class="baixar" href="${e(f.baixar)}" download>${SETA}<span>Baixar</span><small>${f.largura} × ${f.altura}</small></a>

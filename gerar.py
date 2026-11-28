@@ -13,8 +13,9 @@ O resultado sai em <pasta>/index.html, com as fotos embutidas, e em index.html
 na raiz, que lista todos os portfolios (visual em modelo-indice.html).
 
 Com "baixar": true no textos.json, o portfolio e uma galeria de papeis de parede:
-cada foto tambem e gravada em <pasta>/papeis/, em 2160 de altura, para download,
-e ganha uma miniatura embutida para a faixa de navegacao no topo da pagina.
+cada foto e gravada em <pasta>/papeis/, em 2160 de altura, para download, e em
+<pasta>/previas/, em 1440, para a pagina mostrar. So as miniaturas da faixa de
+navegacao vao embutidas no HTML, que assim fica leve.
 O nome do arquivo vem de "arquivo" na foto (ou do nome da foto, se faltar).
 Publicado no GitHub Pages, cada portfolio abre em .../<pasta>/.
 """
@@ -27,6 +28,7 @@ ALTURA_CAPA = 1200
 ALTURA_PREVIA = 1440
 ALTURA_MINI = 270
 PASTA_PAPEIS = "papeis"
+PASTA_PREVIAS = "previas"
 MARCA = "/*__IMGS__*/"
 MARCA_CARTOES = "<!--__CARTOES__-->"
 MARCA_AUTOR = "<!--__AUTOR__-->"
@@ -66,11 +68,24 @@ def papel(pasta, chave, nome):
     sobra = im.width - round(im.height * 16 / 9)
     if 0 < sobra <= 2:  # o arredondamento deixou 3841 de largura: corta para 16:9 exato
         im = im.crop((sobra // 2, 0, sobra // 2 + im.width - sobra, im.height))
-    os.makedirs(os.path.join(pasta, PASTA_PAPEIS), exist_ok=True)
     arquivo = f"{PASTA_PAPEIS}/{nome}-{im.width}x{im.height}.jpg"
-    extras = {"icc_profile": icc} if icc else {}
-    im.save(os.path.join(pasta, arquivo), "JPEG", quality=92, optimize=True, progressive=True, **extras)
+    salvar(im, icc, pasta, arquivo, 92)
     return {"baixar": arquivo, "largura": im.width, "altura": im.height}
+
+
+def previa(pasta, chave, nome):
+    """Grava previas/<nome>.jpg, a versao que a pagina mostra, e devolve o caminho."""
+    im, icc = abrir(pasta, chave, ALTURA_PREVIA)
+    arquivo = f"{PASTA_PREVIAS}/{nome}.jpg"
+    salvar(im, icc, pasta, arquivo, 82)
+    return arquivo
+
+
+def salvar(im, icc, pasta, arquivo, qualidade):
+    destino = os.path.join(pasta, arquivo)
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    extras = {"icc_profile": icc} if icc else {}
+    im.save(destino, "JPEG", quality=qualidade, optimize=True, progressive=True, **extras)
 
 
 def portfolios():
@@ -84,16 +99,20 @@ def gerar(nome):
     assert MARCA in modelo, "modelo.html sem o marcador " + MARCA
 
     baixar = textos.get("baixar")
-    if baixar:  # a pagina mostra uma previa leve; o arquivo em alta fica em papeis/
+    if baixar:  # galeria: so as miniaturas vao embutidas; previas e papeis sao arquivos a parte
         for chave, f in textos["fotos"].items():
-            f.update(papel(pasta, chave, f.get("arquivo", chave)))
+            arquivo = f.get("arquivo", chave)
+            f.update(papel(pasta, chave, arquivo))
+            f["previa"] = previa(pasta, chave, arquivo)
             f["mini"] = foto(pasta, chave, ALTURA_MINI, 75)
-    fotos = {chave: foto(pasta, chave, ALTURA_PREVIA if baixar else ALTURA_MAX) for chave in textos["fotos"]}
+        fotos = {}
+    else:
+        fotos = {chave: foto(pasta, chave, ALTURA_MAX) for chave in textos["fotos"]}
     dados = ("const IMG=" + json.dumps(fotos) + ";\nconst T="
              + json.dumps(textos, ensure_ascii=False).replace("</", "<" + chr(92) + "/") + ";")
     saida = os.path.join(pasta, "index.html")
     gravar(saida, modelo.replace(MARCA, dados))
-    print(f"{nome}/index.html gerada ({os.path.getsize(saida) / 1e6:.1f} MB, {len(fotos)} fotos)")
+    print(f"{nome}/index.html gerada ({os.path.getsize(saida) / 1e6:.1f} MB, {len(textos['fotos'])} fotos)")
 
 
 def gerar_indice():
