@@ -130,10 +130,12 @@ def gerar_indice():
         capa = t["capa"]
         if capa["autor"] not in autores:
             autores.append(capa["autor"])
+        # rotulo do cartao: a data da chamada ("... · Novembro de 2026") ou, sem data, o total de fotos
+        rotulo = capa["chamada"].split("·")[-1].strip() if "·" in capa["chamada"] else f'{len(t["fotos"])} fotos'
         cartoes.append(
             f'<a class="cartao" href="{e(nome)}/">'
             f'<figure><img src="{foto(pasta, capa["foto"], ALTURA_CAPA, 80)}" alt="Capa de {e(t["titulo"])} {e(t["titulo_italico"])}"></figure>'
-            f'<div class="lab">{e(capa["chamada"].split("·")[-1].strip())}</div>'  # so a data
+            f'<div class="lab">{e(rotulo)}</div>'
             f'<h2>{e(t["titulo"])} <em>{e(t["titulo_italico"])}</em></h2>'
             f'<p>{e(t["subtitulo"])}</p></a>')
 

@@ -5,7 +5,7 @@
   "baixar": true,
   "capa": {
     "foto": "20261101-3Q3A6068-500px",
-    "chamada": "Papéis de parede · 2026",
+    "chamada": "Papéis de parede",
     "autor": "Bruno Roth"
   },
   "fotos": {
@@ -28,6 +28,46 @@
       "titulo": "Penumbra",
       "legenda": "A luz rasante desenha as coxilhas acima do rio.",
       "arquivo": "bruno-roth-penumbra"
+    },
+    "20250920-3Q3A0870-500px": {
+      "titulo": "Curva",
+      "legenda": "Balcões, arcos e janelas acompanham a curva da fachada.",
+      "arquivo": "bruno-roth-curva"
+    },
+    "20250921-3Q3A0939-500px": {
+      "titulo": "Praça",
+      "legenda": "Torres e arcadas em meia-lua em volta da praça vazia.",
+      "arquivo": "bruno-roth-praca"
+    },
+    "20250921-3Q3A1025-500px": {
+      "titulo": "Arena",
+      "legenda": "Arquibancadas vazias sob os arcos, em volta da areia.",
+      "arquivo": "bruno-roth-arena"
+    },
+    "20250922-3Q3A1144-Pano-500px": {
+      "titulo": "Olivais",
+      "legenda": "Fileiras de oliveiras cobrem os morros até a serra. No canto, as torres da igreja.",
+      "arquivo": "bruno-roth-olivais"
+    },
+    "20250922-3Q3A1228-500px": {
+      "titulo": "Represa",
+      "legenda": "A água parada entre morros secos e oliveiras.",
+      "arquivo": "bruno-roth-represa"
+    },
+    "20250929-3Q3A2220-500px": {
+      "titulo": "Medusas",
+      "legenda": "Águas-vivas à deriva no escuro.",
+      "arquivo": "bruno-roth-medusas"
+    },
+    "20250929-3Q3A2288-500px": {
+      "titulo": "Tubarão",
+      "legenda": "O tubarão cruza o tanque à frente do cardume. No canto, alguém o fotografa.",
+      "arquivo": "bruno-roth-tubarao"
+    },
+    "20251005-3Q3A2699-500px": {
+      "titulo": "Olhar",
+      "legenda": "Um gato, de muito perto.",
+      "arquivo": "bruno-roth-olhar"
     }
   },
   "final": {
