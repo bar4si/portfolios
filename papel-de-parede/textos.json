@@ -8,6 +8,12 @@
     "chamada": "Papéis de parede",
     "autor": "Bruno Roth"
   },
+  "grupos": [
+    { "titulo": "Campos", "fotos": ["20261101-3Q3A6068-500px", "20261101-3Q3A6104-500px", "20261102-3Q3A6203-500px", "20261101-3Q3A6169-500px"] },
+    { "titulo": "Cidade", "fotos": ["20250920-3Q3A0870-500px", "20250921-3Q3A0939-500px", "20250921-3Q3A1025-500px"] },
+    { "titulo": "Oliveiras", "fotos": ["20250922-3Q3A1144-Pano-500px", "20250922-3Q3A1228-500px"] },
+    { "titulo": "Aquário", "fotos": ["20250929-3Q3A2220-500px", "20250929-3Q3A2288-500px"] }
+  ],
   "fotos": {
     "20261101-3Q3A6068-500px": {
       "titulo": "Vale",

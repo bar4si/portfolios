@@ -24,7 +24,9 @@ h1{font-size:clamp(2.8rem,9vw,7.5rem);font-weight:400;line-height:.95;letter-spa
 h1 em{color:#bdb9b0}
 .sub{font-size:clamp(1.1rem,2vw,1.7rem);font-style:italic;color:var(--mute);margin:1.1rem 0 0}
 
-.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:1.25rem 1rem;margin:0 0 clamp(2.5rem,7vh,5rem)}
+.minis{display:flex;flex-direction:column;gap:clamp(1.5rem,4vh,2.5rem);margin:0 0 clamp(2.5rem,7vh,5rem)}
+.minis .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:1.25rem 1rem}
+.minis .nome-grupo{color:var(--ink);margin:0 0 .9rem;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
 .minis a{display:block;min-width:0;text-decoration:none}
 .minis figure{margin:0 0 .6rem;aspect-ratio:16/9;overflow:hidden;background:#111}
 .minis img{display:block;width:100%;height:100%;object-fit:cover;opacity:.8;transition:opacity .3s}
@@ -33,12 +35,16 @@ h1 em{color:#bdb9b0}
 .minis .lab{font-size:.62rem;letter-spacing:.2em;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .minis b{font-weight:400;color:var(--ink)}
 
+.grupo{scroll-margin-top:1.5rem}
+.grupo>h2{display:flex;justify-content:space-between;gap:1rem;font-weight:400;color:var(--ink);border-top:1px solid var(--line);padding-top:clamp(1rem,2.5vh,1.5rem);margin:0 0 clamp(1.5rem,4vh,2.5rem)}
+.grupo>h2 small{font-size:inherit;color:var(--mute)}
+
 .papel{margin:0 0 clamp(3rem,9vh,6rem);scroll-margin-top:1.5rem}
 .papel figure{margin:0;background:#111;overflow:hidden;position:relative}
 .papel img{display:block;width:100%;height:auto}
 .papel .pe{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem 2.5rem;flex-wrap:wrap;padding-top:clamp(1rem,2.5vh,1.75rem)}
 .papel .tx{flex:1;min-width:min(100%,16rem)}
-.papel h2{font-size:clamp(1.7rem,3.4vw,2.8rem);font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:.5rem 0 .5rem}
+.papel h2,.papel h3{font-size:clamp(1.7rem,3.4vw,2.8rem);font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:.5rem 0 .5rem}
 .papel p{font-size:clamp(1rem,1.4vw,1.25rem);font-style:italic;line-height:1.45;color:#c9c5bd;margin:0;max-width:34rem}
 [hidden]{display:none!important}
 .acoes{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:flex-end}
@@ -66,7 +72,7 @@ footer p{margin:0;font-style:italic;color:var(--mute);font-size:1rem}
 footer .lab a{text-decoration:none;color:var(--ink);opacity:.75}
 footer .lab a:hover,footer .lab a:focus-visible{opacity:1}
 
-@media (max-width:40rem){.acoes{width:100%}.baixar{flex:1 1 100%;justify-content:center}.dica{text-align:center}.minis{grid-template-columns:repeat(3,1fr);gap:1rem .6rem}}
+@media (max-width:40rem){.acoes{width:100%}.baixar{flex:1 1 100%;justify-content:center}.dica{text-align:center}.minis .grade{grid-template-columns:repeat(3,1fr);gap:1rem .6rem}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){.baixar,.baixar small,.minis img{transition:none}}
 </style>
@@ -95,21 +101,27 @@ document.getElementById('titulo').innerHTML=`${e(T.titulo)} <em>${e(T.titulo_ita
 document.getElementById('sub').textContent=T.subtitulo;
 document.getElementById('final').textContent=T.final.texto;
 document.getElementById('autor').innerHTML=`${e(T.capa.autor)} · <a href="https://www.instagram.com/${e(T.final.instagram)}/">@${e(T.final.instagram)}</a>`;
-const chaves=Object.keys(T.fotos);
-if(chaves.length>1)document.getElementById('minis').innerHTML=chaves.map((k,i)=>{
-  const f=T.fotos[k],n=String(i+1).padStart(2,'0');
-  return `<a href="#foto-${i+1}"><figure><img src="${f.mini}" alt=""></figure><span class="lab">${n} · <b>${e(f.titulo)}</b></span></a>`;}).join('');
+const chaves=Object.keys(T.fotos); // o gerar.py ja deixa as fotos na ordem dos grupos
+const grupos=T.grupos||[{titulo:'',fotos:chaves}],H=T.grupos?'h3':'h2';
+const pos={};chaves.forEach((k,i)=>pos[k]=i);
+if(chaves.length>1)document.getElementById('minis').innerHTML=grupos.map((g,gi)=>
+  `<div>${g.titulo?`<div class="lab nome-grupo">${e(g.titulo)}</div>`:''}<div class="grade">${g.fotos.map(k=>{
+    const f=T.fotos[k],i=pos[k],n=String(i+1).padStart(2,'0');
+    return `<a href="#foto-${i+1}"><figure><img src="${f.mini}" alt=""></figure><span class="lab">${n} · <b>${e(f.titulo)}</b></span></a>`;}).join('')}</div></div>`).join('');
 else document.getElementById('minis').remove();
-document.getElementById('lista').innerHTML=chaves.map((k,i)=>{
-  const f=T.fotos[k],n=String(i+1).padStart(2,'0'),c=f.celular;
+const papel=k=>{
+  const f=T.fotos[k],i=pos[k],n=String(i+1).padStart(2,'0'),c=f.celular;
   return `<article class="papel" id="foto-${i+1}" data-chave="${e(k)}">
   <figure><img src="${e(f.previa)}"${i?' loading="lazy"':''} width="${f.largura}" height="${f.altura}" alt="${e(f.titulo)}: ${e(f.legenda)}">${c?`<div class="corte" hidden><div class="janela" tabindex="0" role="slider" aria-label="Posição do corte para celular" aria-valuemin="0" aria-valuemax="100"></div></div>`:''}</figure>
   <div class="pe">
-    <div class="tx"><div class="lab">${n} / ${String(chaves.length).padStart(2,'0')}</div><h2>${e(f.titulo)}</h2><p>${e(f.legenda)}</p></div>
+    <div class="tx"><div class="lab">${n} / ${String(chaves.length).padStart(2,'0')}</div><${H}>${e(f.titulo)}</${H}><p>${e(f.legenda)}</p></div>
     <div class="acoes"><a class="baixar" data-modo="computador" href="${e(f.baixar)}" download>${SETA}<span>Computador</span><small>${f.largura} × ${f.altura}</small></a>${c?`<button type="button" class="baixar" data-modo="celular" data-acao="celular">${CEL}<span>Celular</span><small>${c.largura} × ${c.altura}</small></button>`:''}</div>
     ${c?`<div class="acoes" data-corte hidden><span class="lab dica">Arraste o quadro para escolher</span><button type="button" class="baixar leve" data-acao="cancelar">Cancelar</button><button type="button" class="baixar" data-acao="salvar" disabled>${SETA}<span>Salvar</span><small>${c.largura} × ${c.altura}</small></button></div>`:''}
   </div>
-</article>`;}).join('');
+</article>`;};
+document.getElementById('lista').innerHTML=T.grupos
+  ?grupos.map((g,gi)=>`<section class="grupo" id="grupo-${gi+1}"><h2 class="lab">${e(g.titulo)}<small>${g.fotos.length} ${g.fotos.length>1?'fotos':'foto'}</small></h2>${g.fotos.map(papel).join('')}</section>`).join('')
+  :chaves.map(papel).join('');
 
 /* Celular: o visitante arrasta uma fatia vertical sobre a foto; o recorte sai de celular/<nome>.jpg, feito aqui no navegador. */
 const fontes={};

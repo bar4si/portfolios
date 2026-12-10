@@ -21,6 +21,8 @@ deixa o visitante escolher uma fatia vertical (9:19,5) e recorta no navegador.
 "foco" na foto (0 a 1, da esquerda para a direita) e onde a fatia comeca; sem
 ele, no centro. Fotos com menos de 2160 de altura nao tem versao de celular.
 O nome do arquivo vem de "arquivo" na foto (ou do nome da foto, se faltar).
+"grupos" (opcional) divide a galeria: [{"titulo": ..., "fotos": [nomes]}]. A ordem
+da lista e a ordem da pagina; fotos fora de qualquer grupo vao para "Outras", no fim.
 Publicado no GitHub Pages, cada portfolio abre em .../<pasta>/.
 """
 import base64, html, io, json, os, sys
@@ -108,6 +110,26 @@ def salvar(im, icc, pasta, arquivo, qualidade):
     im.save(destino, "JPEG", quality=qualidade, optimize=True, progressive=True, **extras)
 
 
+def organizar_grupos(textos):
+    """Confere "grupos" e reordena "fotos" na ordem dos grupos. Fotos sem grupo vao para "Outras"."""
+    grupos, fotos = textos.get("grupos"), textos["fotos"]
+    if not grupos:
+        return
+    vistas = set()
+    for g in grupos:
+        for k in g["fotos"]:
+            if k not in fotos:
+                sys.exit(f'Grupo "{g["titulo"]}": foto "{k}" nao esta em "fotos".')
+            if k in vistas:
+                sys.exit(f'Foto "{k}" aparece em mais de um grupo.')
+            vistas.add(k)
+    soltas = [k for k in fotos if k not in vistas]
+    if soltas:
+        grupos.append({"titulo": "Outras", "fotos": soltas})
+    textos["grupos"] = [g for g in grupos if g["fotos"]]
+    textos["fotos"] = {k: fotos[k] for g in textos["grupos"] for k in g["fotos"]}
+
+
 def portfolios():
     return sorted(d for d in os.listdir(RAIZ) if os.path.exists(os.path.join(RAIZ, d, "textos.json")))
 
@@ -120,6 +142,7 @@ def gerar(nome):
 
     baixar = textos.get("baixar")
     if baixar:  # galeria: so as miniaturas vao embutidas; previas e papeis sao arquivos a parte
+        organizar_grupos(textos)
         for chave, f in textos["fotos"].items():
             arquivo = f.get("arquivo", chave)
             f.update(papel(pasta, chave, arquivo))
