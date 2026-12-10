@@ -16,6 +16,10 @@ Com "baixar": true no textos.json, o portfolio e uma galeria de papeis de parede
 cada foto e gravada em <pasta>/papeis/, em 2160 de altura, para download, e em
 <pasta>/previas/, em 1440, para a pagina mostrar. So as miniaturas da faixa de
 navegacao vao embutidas no HTML, que assim fica leve.
+Cada foto ganha tambem <pasta>/celular/<nome>.jpg, em 3120 de altura: a pagina
+deixa o visitante escolher uma fatia vertical (9:19,5) e recorta no navegador.
+"foco" na foto (0 a 1, da esquerda para a direita) e onde a fatia comeca; sem
+ele, no centro. Fotos com menos de 2160 de altura nao tem versao de celular.
 O nome do arquivo vem de "arquivo" na foto (ou do nome da foto, se faltar).
 Publicado no GitHub Pages, cada portfolio abre em .../<pasta>/.
 """
@@ -27,7 +31,11 @@ ALTURA_MAX = 2160
 ALTURA_CAPA = 1200
 ALTURA_PREVIA = 1440
 ALTURA_MINI = 270
+ALTURA_CELULAR = 3120
+ALTURA_MIN_CELULAR = 2160
+PROPORCAO_CELULAR = 9 / 19.5
 PASTA_PAPEIS = "papeis"
+PASTA_CELULAR = "celular"
 PASTA_PREVIAS = "previas"
 MARCA = "/*__IMGS__*/"
 MARCA_CARTOES = "<!--__CARTOES__-->"
@@ -81,6 +89,18 @@ def previa(pasta, chave, nome):
     return arquivo
 
 
+def celular(pasta, chave, nome):
+    """Grava celular/<nome>.jpg, de onde a pagina recorta a fatia vertical. None se a foto for baixa demais."""
+    im, icc = abrir(pasta, chave, ALTURA_CELULAR)
+    if im.height < ALTURA_MIN_CELULAR:
+        return None
+    arquivo = f"{PASTA_CELULAR}/{nome}.jpg"
+    salvar(im, icc, pasta, arquivo, 90)
+    largura = round(im.height * PROPORCAO_CELULAR)
+    return {"fonte": arquivo, "fonte_largura": im.width, "largura": largura, "altura": im.height,
+            "nome": f"{nome}-celular-{largura}x{im.height}.jpg"}
+
+
 def salvar(im, icc, pasta, arquivo, qualidade):
     destino = os.path.join(pasta, arquivo)
     os.makedirs(os.path.dirname(destino), exist_ok=True)
@@ -104,6 +124,9 @@ def gerar(nome):
             arquivo = f.get("arquivo", chave)
             f.update(papel(pasta, chave, arquivo))
             f["previa"] = previa(pasta, chave, arquivo)
+            cel = celular(pasta, chave, arquivo)
+            if cel:
+                f["celular"] = cel
             f["mini"] = foto(pasta, chave, ALTURA_MINI, 75)
         fotos = {}
     else:
