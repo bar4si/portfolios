@@ -67,6 +67,16 @@ button.baixar{background:transparent;cursor:pointer;margin:0}
 .janela:focus-visible{border-color:#fff;box-shadow:0 0 0 200vmax rgba(10,10,10,.62),inset 0 0 0 2px #fff}
 .corte.arrastando,.corte.arrastando .janela{cursor:grabbing}
 
+.salvar-img{border:0;padding:0;margin:auto;width:100%;max-width:none;height:100%;max-height:none;background:rgba(10,10,10,.96);color:var(--ink)}
+.salvar-img::backdrop{background:rgba(10,10,10,.96)}
+.salvar-img .caixa{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:1.1rem;padding:1.25rem 1.25rem 2rem;text-align:center}
+.salvar-img img{display:block;max-width:100%;max-height:62vh;width:auto;height:auto;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.salvar-img .instr{font-size:1.15rem;font-style:italic;margin:0;max-width:22rem}
+.salvar-img .plano-b{font-family:var(--sans);font-size:.85rem;line-height:1.5;color:var(--mute);margin:0;max-width:22rem}
+.salvar-img .plano-b b{color:var(--ink);font-weight:600}
+.salvar-img .botoes{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;width:100%;max-width:22rem}
+.salvar-img .baixar{flex:1 1 100%;justify-content:center}
+
 footer{border-top:1px solid var(--line);padding-top:clamp(1.5rem,4vh,2.5rem);display:flex;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap}
 footer p{margin:0;font-style:italic;color:var(--mute);font-size:1rem}
 footer .lab a{text-decoration:none;color:var(--ink);opacity:.75}
@@ -90,6 +100,17 @@ footer .lab a:hover,footer .lab a:focus-visible{opacity:1}
   <p id="final"></p>
   <div class="lab" id="autor"></div>
 </footer>
+<dialog class="salvar-img" id="salvar-img" aria-label="Salvar imagem">
+  <div class="caixa">
+    <img alt="">
+    <p class="instr">Toque e segure a imagem e escolha <b>Salvar imagem</b>.</p>
+    <p class="plano-b">Não funcionou? Navegadores dentro de apps, como o do Instagram, não fazem downloads. Toque em <b>⋯</b> no canto da tela e escolha <b>Abrir no navegador</b>. Ou copie o endereço e cole no seu navegador.</p>
+    <div class="botoes">
+      <button type="button" class="baixar" data-acao="copiar">Copiar endereço</button>
+      <button type="button" class="baixar leve" data-acao="fechar">Fechar</button>
+    </div>
+  </div>
+</dialog>
 <script>
 /*__IMGS__*/
 const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -169,7 +190,41 @@ function fecharCorte(){
   art.querySelectorAll('.acoes').forEach(g=>g.hidden=!g.hidden);
   art.querySelector('[data-acao=celular]').focus({preventScroll:true});
 }
+/* Navegadores embutidos em apps (Instagram, Facebook...) nao baixam arquivos nem compartilham: ali a foto abre em tela cheia para o "tocar e segurar". */
+const EMBUTIDO=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|TikTok|musical_ly|BytedanceWebview|Line\/|Twitter/i.test(navigator.userAgent);
+const dlg=document.getElementById('salvar-img');
+function mostrarParaSalvar(arq){
+  const ler=new FileReader(); // data: em vez de blob:, que o menu de "salvar imagem" desses navegadores nem sempre aceita
+  ler.onload=()=>{
+    const im=dlg.querySelector('img');im.src=ler.result;im.alt=arq.name;
+    dlg.querySelector('[data-acao=copiar]').textContent='Copiar endereço';
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+  };
+  ler.readAsDataURL(arq);
+}
+function fecharSalvar(){
+  if(dlg.close&&dlg.open)dlg.close();else dlg.removeAttribute('open');
+  dlg.querySelector('img').removeAttribute('src');
+}
+function copiar(txt){
+  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(txt).catch(()=>copiarVelho(txt));
+  return copiarVelho(txt);
+}
+function copiarVelho(txt){
+  const t=document.createElement('textarea');t.value=txt;t.setAttribute('readonly','');t.style.cssText='position:fixed;opacity:0';
+  dlg.append(t);t.select();t.setSelectionRange(0,txt.length);
+  const ok=document.execCommand('copy');t.remove();
+  return ok?Promise.resolve():Promise.reject();
+}
+dlg.addEventListener('click',ev=>{
+  const b=ev.target.closest('button[data-acao]');if(!b)return;
+  if(b.dataset.acao==='fechar')fecharSalvar();
+  else if(b.dataset.acao==='copiar')copiar(location.href.split('#')[0]).then(
+    ()=>{b.textContent='Endereço copiado';},()=>{b.textContent=location.href.split('#')[0];});
+});
+dlg.addEventListener('close',()=>dlg.querySelector('img').removeAttribute('src'));
 function entregar(arq){
+  if(EMBUTIDO)return mostrarParaSalvar(arq);
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[arq]}))
     return navigator.share({files:[arq]}).catch(err=>{if(err.name!=='AbortError')baixarArquivo(arq);});
   baixarArquivo(arq);
