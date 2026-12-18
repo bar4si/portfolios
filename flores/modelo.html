@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f0b0c">
+<title>Flores — Bruno Roth</title>
+<style>
+:root{
+  --fundo:#0f0b0c; --cor:#f391ab; --ink:#f3efe8; --mute:rgba(243,239,232,.72); --line:rgba(243,239,232,.22);
+  --serif:"Palatino Linotype","Book Antiqua",Palatino,"Iowan Old Style",Georgia,serif;
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --lado:clamp(1.25rem,4vw,4.5rem);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;background:var(--fundo)}
+body{margin:0;background:var(--fundo);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased}
+html,body{transition:background-color .9s ease}
+a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.peq{font-family:var(--sans);font-size:.9rem;color:var(--mute)}
+h1,h2,p,figure{margin:0}
+h1,h2{font-weight:400;text-wrap:balance}
+
+/* Abertura */
+.capa{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1fr auto;overflow:hidden}
+.capa .tx{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(1.5rem,5vh,3.5rem) 0 clamp(1.5rem,6vh,4rem) var(--lado);position:relative;z-index:1}
+.capa .topo{display:flex;gap:2rem;align-items:baseline}
+.volta,.idioma{font:inherit;text-decoration:none;color:var(--ink);background:none;border:0;padding:.4rem 0;cursor:pointer}
+footer .idioma{margin-left:1.5rem;text-decoration:underline}
+.volta:hover,.idioma:hover{text-decoration:underline;text-underline-offset:.3em}
+.capa h1{font-size:clamp(5.5rem,19vw,19rem);font-style:italic;line-height:.85;letter-spacing:-.045em;margin:0 -1.2em .12em -.04em;white-space:nowrap}
+.capa .sub{font-size:clamp(1.25rem,2vw,1.9rem);color:var(--mute)}
+.capa img{display:block;height:100vh;height:100svh;width:auto;max-width:56vw;object-fit:cover}
+
+/* Uma flor por tela */
+.flor{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:clamp(1.5rem,3vw,3.5rem);padding:2.5rem calc(var(--lado) + 5rem) 2.5rem var(--lado)}
+/* largura calculada pela proporcao (--r): a foto reserva o lugar antes de carregar, e os saltos param no ponto certo */
+.flor figure img{display:block;height:auto;width:min(44vw,calc((100vh - 5rem)*var(--r)));width:min(44vw,calc((100svh - 5rem)*var(--r)))}
+.flor h2{font-size:clamp(2.2rem,4vw,4.2rem);line-height:1;letter-spacing:-.025em;color:var(--c)}
+.flor .tx p{font-size:clamp(1.1rem,1.35vw,1.35rem);line-height:1.45;margin-top:1rem;max-width:24rem}
+.baixar{display:inline-flex;align-items:center;gap:.8em;font-family:var(--sans);font-size:1rem;line-height:1.3;color:var(--ink);background:transparent;text-decoration:none;border:1px solid var(--line);padding:.9em 1.25em;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.baixar svg{width:1.25em;height:1.25em;flex:none}
+.baixar small{display:block;font-size:.85em;color:var(--mute);font-variant-numeric:tabular-nums;transition:color .2s}
+.baixar:hover{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#140d0e}
+.baixar:hover small{color:#140d0e}
+
+/* Miniaturas: duas colunas fixas na tela larga, faixa logo abaixo da capa na estreita */
+.minis{position:fixed;z-index:2;right:1.25rem;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:auto auto;gap:.35rem;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.minis.ativa{opacity:1;visibility:visible}
+.minis a{display:block;height:min(4rem,calc((100vh - 7rem)/var(--linhas,11)));aspect-ratio:9/16;opacity:.45;transition:opacity .25s}
+.minis a:hover,.minis a:focus-visible,.minis a[aria-current]{opacity:1}
+.minis a[aria-current]{box-shadow:0 0 0 2px var(--cor)}
+.minis a:focus-visible{outline-offset:2px}
+.minis img{display:block;width:100%;height:100%;object-fit:cover}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 3rem;align-items:baseline;padding:clamp(3rem,10vh,6rem) calc(var(--lado) + 5rem) clamp(2rem,6vh,4rem) var(--lado)}
+footer p{font-size:1.25rem;font-style:italic}
+
+dialog{border:0;padding:0;width:100%;max-width:none;height:100%;max-height:none;background:#0f0b0c;color:var(--ink)}
+dialog .caixa{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:1.1rem;padding:1.25rem 1.25rem 2rem;text-align:center}
+dialog img{display:block;max-width:100%;max-height:62vh;-webkit-touch-callout:default}
+dialog p{max-width:22rem;font-size:1.15rem}
+dialog .peq{font-size:.9rem;line-height:1.5}
+
+@media (orientation:portrait),(max-width:56rem) and (min-height:30rem){
+  .capa{display:block}
+  .capa img{position:absolute;inset:0;width:100%;max-width:none;height:100%;object-position:60% 50%}
+  .capa::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(15,11,12,.55),rgba(15,11,12,0) 45%,rgba(15,11,12,0) 70%,rgba(15,11,12,.75))}
+  .capa .tx{min-height:100vh;min-height:100svh;padding-right:var(--lado);justify-content:flex-start}
+  .capa h1{font-size:min(27vw,13vh);margin:.28em 0 0 -.04em}
+  .capa .sub{margin-top:auto;color:var(--ink)}
+  .minis,.minis.ativa{position:static;transform:none;opacity:1;visibility:visible;display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;padding:1.25rem var(--lado)}
+  .minis a{height:auto;opacity:1}
+  .minis a[aria-current]{box-shadow:none}
+  .flor{display:flex;flex-direction:column;align-items:stretch;gap:1.5rem;min-height:0;padding:0 0 4.5rem}
+  .flor figure{order:-1}
+  .flor figure img{width:100%}
+  .flor .tx,.flor .acao{padding:0 var(--lado)}
+  footer{padding-right:var(--lado)}
+}
+@media (orientation:portrait) and (min-width:40rem){
+  .flor{width:fit-content;margin:0 auto}
+  .flor figure img{width:min(100vw,calc(82vh*var(--r)))}
+  .flor .tx,.flor .acao{padding:0}
+}
+@media (orientation:landscape) and (max-height:30rem){
+  .flor{padding-top:1.25rem;padding-bottom:1.25rem}
+  .flor figure img{width:min(44vw,calc((100vh - 2.5rem)*var(--r)))}
+  .flor h2{font-size:1.7rem}
+  .flor .tx p{font-size:1rem;margin-top:.5rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}html,body,.minis,.minis a,.baixar,.baixar small{transition:none}}
+</style>
+</head>
+<body>
+<header class="capa" id="capa"></header>
+<nav class="minis" id="minis"></nav>
+<main id="lista"></main>
+<footer>
+  <p id="final"></p>
+  <div class="peq"><span id="autor"></span> <button type="button" class="idioma"></button></div>
+</footer>
+<dialog id="salvar">
+  <div class="caixa">
+    <img alt="">
+    <p data-t="segure"></p>
+    <p class="peq" data-t="planoB"></p>
+    <button type="button" class="baixar" data-t="fechar"></button>
+  </div>
+</dialog>
+<script>
+/*__IMGS__*/
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inteiras=s=>e(s).replace(/\S+-\S+/g,'<span style="white-space:nowrap">$&</span>'); // "Cana-da-índia" nao quebra no hifen
+const $=id=>document.getElementById(id);
+const SETA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>';
+const fotos=Object.entries(T.fotos);
+const c=T.fotos[T.capa.foto];
+$('capa').innerHTML=`<div class="tx"><div class="peq topo"><a class="volta" href="../index.html">&#8592; <span data-t="voltar"></span></a><button type="button" class="idioma"></button></div><h1></h1><p class="sub"></p></div><img src="${e(c.previa)}" width="${c.largura}" height="${c.altura}" alt="">`;
+$('minis').innerHTML=fotos.map(([k,f])=>`<a href="#${e(k)}"><img src="${f.mini}" alt=""></a>`).join('');
+$('minis').style.setProperty('--linhas',Math.ceil(fotos.length/2));
+$('lista').innerHTML=fotos.map(([k,f])=>`<article class="flor" id="${e(k)}" style="--c:${e(f.cor)};--r:${(f.largura/f.altura).toFixed(4)}">
+  <div class="tx"><h2></h2><p></p></div>
+  <figure><img src="${e(f.previa)}" loading="lazy" width="${f.largura}" height="${f.altura}" alt=""></figure>
+  <div class="acao"><a class="baixar" href="${e(f.baixar)}" download>${SETA}<span><span class="rot"></span><small>${f.largura} × ${f.altura}</small></span></a></div>
+</article>`).join('');
+$('autor').innerHTML=`${e(T.capa.autor)} · <a href="https://www.instagram.com/${e(T.final.instagram)}/">@${e(T.final.instagram)}</a>`;
+
+/* Idiomas: o portugues e o texto base do textos.json; o ingles vem de "en" em cada item. */
+const FIXOS={
+  pt:{lang:'pt-BR',outro:'English',voltar:'Portfólios',baixar4k:'Baixar em 4K',baixar:'Baixar foto',baixarDe:(n,l,a)=>`Baixar ${n}, ${l} por ${a} pixels`,salvar:'Salvar imagem',fechar:'Fechar',
+    segure:'Toque e segure a imagem e escolha Salvar imagem.',
+    planoB:'Não funcionou? Navegadores dentro de apps, como o do Instagram, não fazem downloads. Toque em ⋯ no canto da tela e escolha Abrir no navegador.'},
+  en:{lang:'en',outro:'Português',voltar:'Portfolios',baixar4k:'Download in 4K',baixar:'Download photo',baixarDe:(n,l,a)=>`Download ${n}, ${l} by ${a} pixels`,salvar:'Save image',fechar:'Close',
+    segure:'Touch and hold the image, then choose Save image.',
+    planoB:'Didn’t work? Browsers inside apps, such as Instagram’s, can’t download files. Tap ⋯ in the corner of the screen and choose Open in browser.'}
+};
+let idioma;
+function traduzir(novo){
+  idioma=novo;
+  const X=FIXOS[idioma],tx=o=>idioma==='en'?{...o,...o.en}:o,t=tx(T);
+  document.documentElement.lang=X.lang;
+  document.title=`${t.titulo} — ${T.capa.autor}`;
+  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=X[n.dataset.t]);
+  document.querySelectorAll('.idioma').forEach(b=>{b.textContent=X.outro;b.lang=idioma==='pt'?'en':'pt-BR';});
+  $('capa').querySelector('h1').textContent=t.titulo;
+  $('capa').querySelector('.sub').textContent=t.subtitulo;
+  $('final').textContent=tx(T.final).texto;
+  $('minis').setAttribute('aria-label',t.titulo);$('salvar').setAttribute('aria-label',X.salvar);
+  fotos.forEach(([k,o],i)=>{
+    const f=tx(o),art=$('lista').children[i],mini=$('minis').children[i],b=art.querySelector('.baixar');
+    art.querySelector('h2').innerHTML=inteiras(f.titulo);
+    art.querySelector('.tx p').textContent=f.legenda;
+    art.querySelector('figure img').alt=`${f.titulo}. ${f.legenda}`;
+    mini.title=f.titulo;mini.setAttribute('aria-label',f.titulo);
+    // "4K" so aparece quando o lado maior tem mesmo 3840
+    b.querySelector('.rot').textContent=Math.max(f.largura,f.altura)>=3840?X.baixar4k:X.baixar;
+    b.setAttribute('aria-label',X.baixarDe(f.titulo,f.largura,f.altura));
+  });
+}
+let guardado=null;try{guardado=localStorage.getItem('idioma');}catch{}
+traduzir(guardado in FIXOS?guardado:/^pt/i.test(navigator.language)?'pt':'en');
+document.querySelectorAll('.idioma').forEach(b=>b.addEventListener('click',()=>{
+  traduzir(idioma==='pt'?'en':'pt');
+  try{localStorage.setItem('idioma',idioma);}catch{}
+}));
+
+/* O fundo acompanha a flor que esta no meio da tela. */
+const raiz=document.documentElement.style,tema=document.querySelector('meta[name=theme-color]');
+const flores=[...document.querySelectorAll('.flor')],links=[...$('minis').children];
+let atual=-2;
+function mostrar(i){
+  if(i===atual)return;
+  atual=i;
+  const f=i<0?{fundo:'#0f0b0c',cor:c.cor}:fotos[i][1];
+  raiz.setProperty('--fundo',f.fundo);raiz.setProperty('--cor',f.cor);tema.content=f.fundo;
+  $('minis').classList.toggle('ativa',i>=0);
+  links.forEach((a,n)=>n===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+}
+const obs=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)mostrar(flores.indexOf(x.target));}),{rootMargin:'-50% 0px -50% 0px'});
+[$('capa'),...flores].forEach(x=>obs.observe(x));
+document.addEventListener('keydown',ev=>{
+  if(ev.altKey||ev.ctrlKey||ev.metaKey||$('salvar').open)return;
+  const d={ArrowRight:1,ArrowLeft:-1}[ev.key];if(!d)return;
+  const alvo=Math.max(atual,-1)+d;
+  if(alvo<flores.length){ev.preventDefault();(flores[alvo]||$('capa')).scrollIntoView();}
+});
+
+/* Navegadores embutidos em apps nao baixam arquivos: ali a foto abre para o "tocar e segurar". */
+const EMBUTIDO=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|TikTok|musical_ly|BytedanceWebview|Line\/|Twitter/i.test(navigator.userAgent);
+const dlg=$('salvar');
+if(EMBUTIDO&&dlg.showModal)$('lista').addEventListener('click',ev=>{
+  const a=ev.target.closest('.baixar');if(!a)return;
+  ev.preventDefault();dlg.querySelector('img').src=a.href;dlg.showModal();
+});
+dlg.querySelector('button').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('close',()=>dlg.querySelector('img').removeAttribute('src'));
+</script>
+</body>
+</html>

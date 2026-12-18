@@ -1,6 +1,9 @@
 # Fotos originais em alta: o HTML gerado ja leva as versoes reduzidas
 */images/
 
+# Fotos guardadas, fora do site
+*/backup/
+
 # Documentos que nao fazem parte do site
 *.pdf
 

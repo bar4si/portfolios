@@ -20,6 +20,8 @@ Cada foto ganha tambem <pasta>/celular/<nome>.jpg, em 3120 de altura: a pagina
 deixa o visitante escolher uma fatia vertical (9:19,5) e recorta no navegador.
 "foco" na foto (0 a 1, da esquerda para a direita) e onde a fatia comeca; sem
 ele, no centro. Fotos com menos de 2160 de altura nao tem versao de celular.
+"celular": false no textos.json dispensa essa versao. "alturas" (opcional) troca as
+alturas do download e da previa: {"papel": 3840, "previa": 1920}, para fotos verticais.
 O nome do arquivo vem de "arquivo" na foto (ou do nome da foto, se faltar).
 "grupos" (opcional) divide a galeria: [{"titulo": ..., "fotos": [nomes]}]. A ordem
 da lista e a ordem da pagina; fotos fora de qualquer grupo vao para "Outras", no fim.
@@ -72,9 +74,9 @@ def foto(pasta, chave, altura, qualidade=82):
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
-def papel(pasta, chave, nome):
+def papel(pasta, chave, nome, altura=ALTURA_MAX):
     """Grava papeis/<nome>-<largura>x<altura>.jpg, o arquivo que o visitante baixa."""
-    im, icc = abrir(pasta, chave, ALTURA_MAX)
+    im, icc = abrir(pasta, chave, altura)
     sobra = im.width - round(im.height * 16 / 9)
     if 0 < sobra <= 2:  # o arredondamento deixou 3841 de largura: corta para 16:9 exato
         im = im.crop((sobra // 2, 0, sobra // 2 + im.width - sobra, im.height))
@@ -83,9 +85,9 @@ def papel(pasta, chave, nome):
     return {"baixar": arquivo, "largura": im.width, "altura": im.height}
 
 
-def previa(pasta, chave, nome):
+def previa(pasta, chave, nome, altura=ALTURA_PREVIA):
     """Grava previas/<nome>.jpg, a versao que a pagina mostra, e devolve o caminho."""
-    im, icc = abrir(pasta, chave, ALTURA_PREVIA)
+    im, icc = abrir(pasta, chave, altura)
     arquivo = f"{PASTA_PREVIAS}/{nome}.jpg"
     salvar(im, icc, pasta, arquivo, 82)
     return arquivo
@@ -143,11 +145,12 @@ def gerar(nome):
     baixar = textos.get("baixar")
     if baixar:  # galeria: so as miniaturas vao embutidas; previas e papeis sao arquivos a parte
         organizar_grupos(textos)
+        alturas = textos.get("alturas", {})
         for chave, f in textos["fotos"].items():
             arquivo = f.get("arquivo", chave)
-            f.update(papel(pasta, chave, arquivo))
-            f["previa"] = previa(pasta, chave, arquivo)
-            cel = celular(pasta, chave, arquivo)
+            f.update(papel(pasta, chave, arquivo, alturas.get("papel", ALTURA_MAX)))
+            f["previa"] = previa(pasta, chave, arquivo, alturas.get("previa", ALTURA_PREVIA))
+            cel = celular(pasta, chave, arquivo) if textos.get("celular", True) else None
             if cel:
                 f["celular"] = cel
             f["mini"] = foto(pasta, chave, ALTURA_MINI, 75)

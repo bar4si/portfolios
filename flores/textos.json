@@ -1,0 +1,271 @@
+{
+  "titulo": "Flores",
+  "titulo_italico": "",
+  "subtitulo": "Um percurso pela cor",
+  "en": {
+    "titulo": "Flowers",
+    "subtitulo": "A journey through color"
+  },
+  "baixar": true,
+  "celular": false,
+  "alturas": {
+    "papel": 3840,
+    "previa": 1920
+  },
+  "capa": {
+    "foto": "rosa-bicolor",
+    "chamada": "Fotografias",
+    "autor": "Bruno Roth"
+  },
+  "fotos": {
+    "rosas-brancas": {
+      "titulo": "Rosas brancas",
+      "legenda": "A da frente se abriu por inteiro, até mostrar o miolo.",
+      "arquivo": "bruno-roth-rosas-brancas",
+      "fundo": "#25211b",
+      "cor": "#f2efe6",
+      "en": {
+        "titulo": "White roses",
+        "legenda": "The one in front has opened all the way, down to its center."
+      }
+    },
+    "rosa-clara": {
+      "titulo": "Rosa clara",
+      "legenda": "Ao fundo, fora de foco, outra do mesmo tom.",
+      "arquivo": "bruno-roth-rosa-clara",
+      "fundo": "#35202a",
+      "cor": "#f0cfd8",
+      "en": {
+        "titulo": "Pale rose",
+        "legenda": "Behind it, out of focus, another in the same shade."
+      }
+    },
+    "rosa-do-deserto": {
+      "titulo": "Rosa-do-deserto",
+      "legenda": "O rosa se concentra na borda e clareia em direção ao centro.",
+      "arquivo": "bruno-roth-rosa-do-deserto",
+      "fundo": "#3a0f26",
+      "cor": "#f58fb4",
+      "en": {
+        "titulo": "Desert rose",
+        "legenda": "The pink gathers at the edge and fades toward the center."
+      }
+    },
+    "rosa-bicolor": {
+      "titulo": "Rosa bicolor",
+      "legenda": "O creme do centro termina em vermelho na borda de cada pétala.",
+      "arquivo": "bruno-roth-rosa-bicolor",
+      "fundo": "#3b0d21",
+      "cor": "#f391ab",
+      "en": {
+        "titulo": "Two-tone rose",
+        "legenda": "The cream of the center turns to red at the edge of every petal."
+      }
+    },
+    "rosa-pendente": {
+      "titulo": "Rosa pendente",
+      "legenda": "A flor aberta pende do ramo. Os três botões ainda apontam para cima.",
+      "arquivo": "bruno-roth-rosa-pendente",
+      "fundo": "#3d1220",
+      "cor": "#f58a9c",
+      "en": {
+        "titulo": "Hanging rose",
+        "legenda": "The open flower hangs from the branch. The three buds still point upward."
+      }
+    },
+    "rosa-carmim": {
+      "titulo": "Rosa carmim",
+      "legenda": "Aberta, com dois botões logo acima. Na pétala do alto, um inseto.",
+      "arquivo": "bruno-roth-rosa-carmim",
+      "fundo": "#420f1a",
+      "cor": "#f77d8a",
+      "en": {
+        "titulo": "Carmine rose",
+        "legenda": "Open, with two buds just above. On the top petal, an insect."
+      }
+    },
+    "rosa-coral": {
+      "titulo": "Rosa coral",
+      "legenda": "Ainda fechada em concha, entre os botões.",
+      "arquivo": "bruno-roth-rosa-coral",
+      "fundo": "#471711",
+      "cor": "#f79184",
+      "en": {
+        "titulo": "Coral rose",
+        "legenda": "Still cupped shut, among the buds."
+      }
+    },
+    "rosas-vermelhas": {
+      "titulo": "Rosas vermelhas",
+      "legenda": "Duas ao sol. As outras ficaram na sombra.",
+      "arquivo": "bruno-roth-rosas-vermelhas",
+      "fundo": "#430f0b",
+      "cor": "#f77c6e",
+      "en": {
+        "titulo": "Red roses",
+        "legenda": "Two in the sun. The others stayed in the shade."
+      }
+    },
+    "rosas-rubras": {
+      "titulo": "Rosas rubras",
+      "legenda": "Encostadas uma na outra, ao lado do galho nu.",
+      "arquivo": "bruno-roth-rosas-rubras",
+      "fundo": "#430d14",
+      "cor": "#f7747c",
+      "en": {
+        "titulo": "Ruby roses",
+        "legenda": "Leaning on each other, beside the bare branch."
+      }
+    },
+    "bico-de-papagaio": {
+      "titulo": "Bico-de-papagaio",
+      "legenda": "O vermelho é das folhas. As flores são os pequenos botões do centro.",
+      "arquivo": "bruno-roth-bico-de-papagaio",
+      "fundo": "#440a10",
+      "cor": "#f76a72",
+      "en": {
+        "titulo": "Poinsettia",
+        "legenda": "The red belongs to the leaves. The flowers are the small buds in the center."
+      }
+    },
+    "hibisco-crespo": {
+      "titulo": "Hibisco-crespo",
+      "legenda": "Pendurado por um fio, com as pétalas em franja.",
+      "arquivo": "bruno-roth-hibisco-crespo",
+      "fundo": "#44120a",
+      "cor": "#f97f66",
+      "en": {
+        "titulo": "Fringed hibiscus",
+        "legenda": "Hanging by a thread, its petals cut into fringe."
+      }
+    },
+    "hibisco-crespo-perto": {
+      "titulo": "Hibisco-crespo, de perto",
+      "legenda": "Abaixo das pétalas, os estames se curvam com o pólen na ponta.",
+      "arquivo": "bruno-roth-hibisco-crespo-perto",
+      "fundo": "#45170a",
+      "cor": "#f9886a",
+      "en": {
+        "titulo": "Fringed hibiscus, up close",
+        "legenda": "Below the petals, the stamens curve, tipped with pollen."
+      }
+    },
+    "capuchinha": {
+      "titulo": "Capuchinha",
+      "legenda": "Uma de frente, uma de lado e um botão por abrir.",
+      "arquivo": "bruno-roth-capuchinha",
+      "fundo": "#47210a",
+      "cor": "#f99448",
+      "en": {
+        "titulo": "Nasturtium",
+        "legenda": "One facing us, one in profile and a bud yet to open."
+      }
+    },
+    "jasmim-manga-cacho": {
+      "titulo": "Jasmim-manga em cacho",
+      "legenda": "Amarelo, laranja e rosa no mesmo cacho.",
+      "arquivo": "bruno-roth-jasmim-manga-cacho",
+      "fundo": "#42270c",
+      "cor": "#f9b25c",
+      "en": {
+        "titulo": "Frangipani cluster",
+        "legenda": "Yellow, orange and pink in a single cluster."
+      }
+    },
+    "jasmim-manga": {
+      "titulo": "Jasmim-manga",
+      "legenda": "O sol alcança as flores e deixa o resto da planta no escuro.",
+      "arquivo": "bruno-roth-jasmim-manga",
+      "fundo": "#3e2c0b",
+      "cor": "#f7c668",
+      "en": {
+        "titulo": "Frangipani",
+        "legenda": "The sun reaches the flowers and leaves the rest of the plant in the dark."
+      }
+    },
+    "cana-da-india-amarela": {
+      "titulo": "Cana-da-índia amarela",
+      "legenda": "Um inseto verde-metálico pousado na pétala.",
+      "arquivo": "bruno-roth-cana-da-india-amarela",
+      "fundo": "#3d2f06",
+      "cor": "#f5cc2f",
+      "en": {
+        "titulo": "Yellow canna lily",
+        "legenda": "A metallic green insect resting on the petal."
+      }
+    },
+    "cana-da-india-sol": {
+      "titulo": "Cana-da-índia ao sol",
+      "legenda": "A luz bate de lado e acende o amarelo.",
+      "arquivo": "bruno-roth-cana-da-india-sol",
+      "fundo": "#3c300a",
+      "cor": "#f0cf4a",
+      "en": {
+        "titulo": "Canna lily in the sun",
+        "legenda": "Light comes in from the side and sets the yellow aglow."
+      }
+    },
+    "cana-da-india-escura": {
+      "titulo": "Cana-da-índia",
+      "legenda": "Cada pétala tem o seu próprio desenho de pintas.",
+      "arquivo": "bruno-roth-cana-da-india",
+      "fundo": "#2c2908",
+      "cor": "#f2dc3f",
+      "en": {
+        "titulo": "Canna lily",
+        "legenda": "Every petal has its own pattern of spots."
+      }
+    },
+    "russelia": {
+      "titulo": "Russélia",
+      "legenda": "Uma flor pequena e tubular, sozinha diante do verde.",
+      "arquivo": "bruno-roth-russelia",
+      "fundo": "#1f2a0c",
+      "cor": "#e6d9a8",
+      "en": {
+        "titulo": "Russelia",
+        "legenda": "A small, tubular flower, alone against the green."
+      }
+    },
+    "agapanto-azul": {
+      "titulo": "Agapanto azul",
+      "legenda": "A abelha já está dentro da flor.",
+      "arquivo": "bruno-roth-agapanto-azul",
+      "fundo": "#191d47",
+      "cor": "#a3a9f5",
+      "en": {
+        "titulo": "Blue agapanthus",
+        "legenda": "The bee is already inside the flower."
+      }
+    },
+    "agapanto-lilas": {
+      "titulo": "Agapanto lilás",
+      "legenda": "Aqui, a abelha ainda está a caminho.",
+      "arquivo": "bruno-roth-agapanto-lilas",
+      "fundo": "#26203c",
+      "cor": "#c8bdf0",
+      "en": {
+        "titulo": "Lilac agapanthus",
+        "legenda": "Here, the bee is still on its way."
+      }
+    },
+    "quaresmeira": {
+      "titulo": "Quaresmeira",
+      "legenda": "Três flores abertas e muitos botões à espera.",
+      "arquivo": "bruno-roth-quaresmeira",
+      "fundo": "#2a1748",
+      "cor": "#bd9cf7",
+      "en": {
+        "titulo": "Glory bush",
+        "legenda": "Three open flowers and many buds still waiting."
+      }
+    }
+  },
+  "final": {
+    "texto": "Uso pessoal, livre. Para outros usos, fale comigo.",
+    "instagram": "brunofroth",
+    "en": {
+      "texto": "Free for personal use. For anything else, get in touch."
+    }
+  }
+}
