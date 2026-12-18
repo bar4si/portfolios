@@ -68,7 +68,7 @@ dialog .peq{font-size:.9rem;line-height:1.5}
   .capa img{position:absolute;inset:0;width:100%;max-width:none;height:100%;object-position:60% 50%}
   .capa::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(15,11,12,.55),rgba(15,11,12,0) 45%,rgba(15,11,12,0) 70%,rgba(15,11,12,.75))}
   .capa .tx{min-height:100vh;min-height:100svh;padding-right:var(--lado);justify-content:flex-start}
-  .capa h1{font-size:min(27vw,13vh);margin:.28em 0 0 -.04em}
+  .capa h1{font-size:min(24vw,13vh);margin:.28em 0 0 -.04em}
   .capa .sub{margin-top:auto;color:var(--ink)}
   .minis,.minis.ativa{position:static;transform:none;opacity:1;visibility:visible;display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;padding:1.25rem var(--lado)}
   .minis a{height:auto;opacity:1}
@@ -136,6 +136,19 @@ const FIXOS={
     segure:'Touch and hold the image, then choose Save image.',
     planoB:'Didn’t work? Browsers inside apps, such as Instagram’s, can’t download files. Tap ⋯ in the corner of the screen and choose Open in browser.'}
 };
+/* O titulo da capa encolhe ate caber: "Flowers" e mais largo que "Flores", e cada aparelho usa uma fonte. */
+function ajustarTitulo(){
+  const h=$('capa').querySelector('h1'),r=document.createRange();
+  h.style.fontSize='';r.selectNodeContents(h);
+  const cabe=$('capa').clientWidth-2*$('capa').querySelector('.topo').getBoundingClientRect().left;
+  let px=parseFloat(getComputedStyle(h).fontSize);
+  for(let i=0;i<8;i++){ // mede de novo a cada passo: com o texto ampliado no aparelho, o tamanho pedido nao e o desenhado
+    const larg=r.getBoundingClientRect().width;
+    if(larg<=cabe*.94)break;
+    px*=Math.min(.98,cabe*.92/larg);h.style.fontSize=px+'px';
+  }
+}
+addEventListener('resize',ajustarTitulo);
 let idioma;
 function traduzir(novo){
   idioma=novo;
@@ -144,7 +157,7 @@ function traduzir(novo){
   document.title=`${t.titulo} — ${T.capa.autor}`;
   document.querySelectorAll('[data-t]').forEach(n=>n.textContent=X[n.dataset.t]);
   document.querySelectorAll('.idioma').forEach(b=>{b.textContent=X.outro;b.lang=idioma==='pt'?'en':'pt-BR';});
-  $('capa').querySelector('h1').textContent=t.titulo;
+  $('capa').querySelector('h1').textContent=t.titulo;ajustarTitulo();
   $('capa').querySelector('.sub').textContent=t.subtitulo;
   $('final').textContent=tx(T.final).texto;
   $('minis').setAttribute('aria-label',t.titulo);$('salvar').setAttribute('aria-label',X.salvar);
