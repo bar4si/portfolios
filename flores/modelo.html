@@ -39,6 +39,7 @@ footer .idioma{margin-left:1.5rem;text-decoration:underline}
 .flor figure img{display:block;height:auto;width:min(44vw,calc((100vh - 5rem)*var(--r)));width:min(44vw,calc((100svh - 5rem)*var(--r)))}
 .flor h2{font-size:clamp(2.2rem,4vw,4.2rem);line-height:1;letter-spacing:-.025em;color:var(--c)}
 .flor .tx p{font-size:clamp(1.1rem,1.35vw,1.35rem);line-height:1.45;margin-top:1rem;max-width:24rem}
+.flor .tx .data{font-size:.9rem;margin-top:.75rem}
 .baixar{display:inline-flex;align-items:center;gap:.8em;font-family:var(--sans);font-size:1rem;line-height:1.3;color:var(--ink);background:transparent;text-decoration:none;border:1px solid var(--line);padding:.9em 1.25em;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
 .baixar svg{width:1.25em;height:1.25em;flex:none}
 .baixar small{display:block;font-size:.85em;color:var(--mute);font-variant-numeric:tabular-nums;transition:color .2s}
@@ -46,9 +47,14 @@ footer .idioma{margin-left:1.5rem;text-decoration:underline}
 .baixar:hover small{color:#140d0e}
 
 /* Miniaturas: duas colunas fixas na tela larga, faixa logo abaixo da capa na estreita */
-.minis{position:fixed;z-index:2;right:1.25rem;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:auto auto;gap:.35rem;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
-.minis.ativa{opacity:1;visibility:visible}
-.minis a{display:block;height:min(4rem,calc((100vh - 7rem)/var(--linhas,11)));aspect-ratio:9/16;opacity:.45;transition:opacity .25s}
+.painel{position:fixed;z-index:2;right:1.25rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:.6rem;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.painel.ativa{opacity:1;visibility:visible}
+.ordem{display:flex;flex-direction:column;align-items:flex-end}
+.ordem button{font-family:var(--sans);font-size:.8rem;line-height:1.5rem;color:var(--mute);background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.ordem button:hover{color:var(--ink)}
+.ordem button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--cor);text-decoration-thickness:2px;text-underline-offset:.3em}
+.minis{display:grid;grid-template-columns:auto auto;gap:.35rem}
+.minis a{display:block;height:min(4rem,calc((100vh - 10.5rem)/var(--linhas,11)));aspect-ratio:9/16;opacity:.45;transition:opacity .25s}
 .minis a:hover,.minis a:focus-visible,.minis a[aria-current]{opacity:1}
 .minis a[aria-current]{box-shadow:0 0 0 2px var(--cor)}
 .minis a:focus-visible{outline-offset:2px}
@@ -70,7 +76,10 @@ dialog .peq{font-size:.9rem;line-height:1.5}
   .capa .tx{min-height:100vh;min-height:100svh;padding-right:var(--lado);justify-content:flex-start}
   .capa h1{font-size:min(24vw,13vh);margin:.28em 0 0 -.04em}
   .capa .sub{margin-top:auto;color:var(--ink)}
-  .minis,.minis.ativa{position:static;transform:none;opacity:1;visibility:visible;display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;padding:1.25rem var(--lado)}
+  .painel,.painel.ativa{position:static;transform:none;opacity:1;visibility:visible;align-items:stretch;gap:.5rem;padding:.75rem var(--lado) 1.25rem}
+  .ordem{flex-direction:row;gap:1.5rem}
+  .ordem button{font-size:.95rem;line-height:2.75rem}
+  .minis{grid-template-columns:repeat(6,1fr);gap:.4rem}
   .minis a{height:auto;opacity:1}
   .minis a[aria-current]{box-shadow:none}
   .flor{display:flex;flex-direction:column;align-items:stretch;gap:1.5rem;min-height:0;padding:0 0 4.5rem}
@@ -90,12 +99,15 @@ dialog .peq{font-size:.9rem;line-height:1.5}
   .flor h2{font-size:1.7rem}
   .flor .tx p{font-size:1rem;margin-top:.5rem}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}html,body,.minis,.minis a,.baixar,.baixar small{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}html,body,.painel,.minis a,.baixar,.baixar small{transition:none}}
 </style>
 </head>
 <body>
 <header class="capa" id="capa"></header>
-<nav class="minis" id="minis"></nav>
+<div class="painel" id="painel">
+  <div class="ordem" id="ordem" role="group"><button type="button" data-ordem="cor" data-t="porCor" aria-pressed="true"></button><button type="button" data-ordem="data" data-t="recentes" aria-pressed="false"></button></div>
+  <nav class="minis" id="minis"></nav>
+</div>
 <main id="lista"></main>
 <footer>
   <p id="final"></p>
@@ -121,7 +133,7 @@ $('capa').innerHTML=`<div class="tx"><div class="peq topo"><a class="volta" href
 $('minis').innerHTML=fotos.map(([k,f])=>`<a href="#${e(k)}"><img src="${f.mini}" alt=""></a>`).join('');
 $('minis').style.setProperty('--linhas',Math.ceil(fotos.length/2));
 $('lista').innerHTML=fotos.map(([k,f])=>`<article class="flor" id="${e(k)}" style="--c:${e(f.cor)};--r:${(f.largura/f.altura).toFixed(4)}">
-  <div class="tx"><h2></h2><p></p></div>
+  <div class="tx"><h2></h2><p></p><p class="peq data"><time datetime="${e(f.data.slice(0,10))}"></time></p></div>
   <figure><img src="${e(f.previa)}" loading="lazy" width="${f.largura}" height="${f.altura}" alt=""></figure>
   <div class="acao"><a class="baixar" href="${e(f.baixar)}" download>${SETA}<span><span class="rot"></span><small>${f.largura} × ${f.altura}</small></span></a></div>
 </article>`).join('');
@@ -129,10 +141,10 @@ $('autor').innerHTML=`${e(T.capa.autor)} · <a href="https://www.instagram.com/$
 
 /* Idiomas: o portugues e o texto base do textos.json; o ingles vem de "en" em cada item. */
 const FIXOS={
-  pt:{lang:'pt-BR',outro:'English',voltar:'Portfólios',baixar4k:'Baixar em 4K',baixar:'Baixar foto',baixarDe:(n,l,a)=>`Baixar ${n}, ${l} por ${a} pixels`,salvar:'Salvar imagem',fechar:'Fechar',
+  pt:{lang:'pt-BR',outro:'English',voltar:'Portfólios',ordem:'Ordem das fotos',porCor:'Por cor',recentes:'Mais recentes',baixar4k:'Baixar em 4K',baixar:'Baixar foto',baixarDe:(n,l,a)=>`Baixar ${n}, ${l} por ${a} pixels`,salvar:'Salvar imagem',fechar:'Fechar',
     segure:'Toque e segure a imagem e escolha Salvar imagem.',
     planoB:'Não funcionou? Navegadores dentro de apps, como o do Instagram, não fazem downloads. Toque em ⋯ no canto da tela e escolha Abrir no navegador.'},
-  en:{lang:'en',outro:'Português',voltar:'Portfolios',baixar4k:'Download in 4K',baixar:'Download photo',baixarDe:(n,l,a)=>`Download ${n}, ${l} by ${a} pixels`,salvar:'Save image',fechar:'Close',
+  en:{lang:'en',outro:'Português',voltar:'Portfolios',ordem:'Photo order',porCor:'By color',recentes:'Most recent',baixar4k:'Download in 4K',baixar:'Download photo',baixarDe:(n,l,a)=>`Download ${n}, ${l} by ${a} pixels`,salvar:'Save image',fechar:'Close',
     segure:'Touch and hold the image, then choose Save image.',
     planoB:'Didn’t work? Browsers inside apps, such as Instagram’s, can’t download files. Tap ⋯ in the corner of the screen and choose Open in browser.'}
 };
@@ -149,6 +161,11 @@ function ajustarTitulo(){
   }
 }
 addEventListener('resize',ajustarTitulo);
+/* "2026-12-05T18:22:39" vira "Dezembro de 2026" ou "December 2026". */
+function mesEAno(data,lang){
+  const [ano,mes]=data.split('-'),s=new Date(ano,mes-1,1).toLocaleDateString(lang,{month:'long',year:'numeric'});
+  return s[0].toUpperCase()+s.slice(1);
+}
 let idioma;
 function traduzir(novo){
   idioma=novo;
@@ -160,11 +177,12 @@ function traduzir(novo){
   $('capa').querySelector('h1').textContent=t.titulo;ajustarTitulo();
   $('capa').querySelector('.sub').textContent=t.subtitulo;
   $('final').textContent=tx(T.final).texto;
-  $('minis').setAttribute('aria-label',t.titulo);$('salvar').setAttribute('aria-label',X.salvar);
+  $('minis').setAttribute('aria-label',t.titulo);$('salvar').setAttribute('aria-label',X.salvar);$('ordem').setAttribute('aria-label',X.ordem);
   fotos.forEach(([k,o],i)=>{
     const f=tx(o),art=$('lista').children[i],mini=$('minis').children[i],b=art.querySelector('.baixar');
     art.querySelector('h2').innerHTML=inteiras(f.titulo);
     art.querySelector('.tx p').textContent=f.legenda;
+    art.querySelector('time').textContent=mesEAno(f.data,X.lang);
     art.querySelector('figure img').alt=`${f.titulo}. ${f.legenda}`;
     mini.title=f.titulo;mini.setAttribute('aria-label',f.titulo);
     // "4K" so aparece quando o lado maior tem mesmo 3840
@@ -181,18 +199,37 @@ document.querySelectorAll('.idioma').forEach(b=>b.addEventListener('click',()=>{
 
 /* O fundo acompanha a flor que esta no meio da tela. */
 const raiz=document.documentElement.style,tema=document.querySelector('meta[name=theme-color]');
-const flores=[...document.querySelectorAll('.flor')],links=[...$('minis').children];
+let flores=[...$('lista').children],links=[...$('minis').children];
 let atual=-2;
 function mostrar(i){
   if(i===atual)return;
   atual=i;
   const f=i<0?{fundo:'#0f0b0c',cor:c.cor}:fotos[i][1];
   raiz.setProperty('--fundo',f.fundo);raiz.setProperty('--cor',f.cor);tema.content=f.fundo;
-  $('minis').classList.toggle('ativa',i>=0);
+  $('painel').classList.toggle('ativa',i>=0);
   links.forEach((a,n)=>n===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
 }
 const obs=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)mostrar(flores.indexOf(x.target));}),{rootMargin:'-50% 0px -50% 0px'});
 [$('capa'),...flores].forEach(x=>obs.observe(x));
+
+/* Ordem: por cor (a do textos.json) ou pela data da foto, da mais nova para a mais antiga. */
+const porCor=fotos.map(([k])=>k);
+function ordenar(ordem){
+  const vista=flores[atual],y=scrollY;
+  fotos.sort(ordem==='data'?([,a],[,b])=>a.data<b.data?1:a.data>b.data?-1:0:([a],[b])=>porCor.indexOf(a)-porCor.indexOf(b));
+  const artigo=new Map(flores.map(a=>[a.id,a])),mini=new Map(flores.map((a,i)=>[a.id,links[i]]));
+  flores=fotos.map(([k])=>artigo.get(k));links=fotos.map(([k])=>mini.get(k));
+  $('lista').append(...flores);$('minis').append(...links);
+  if(vista)atual=flores.indexOf(vista);
+  document.querySelectorAll('[data-ordem]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ordem===ordem));
+  // Na tela larga o painel acompanha a rolagem: vai para a primeira da nova ordem. Na estreita, as miniaturas mudam no lugar.
+  if(getComputedStyle($('painel')).position==='fixed')flores[0].scrollIntoView({behavior:'instant'});
+  else scrollTo({top:y,behavior:'instant'});
+}
+$('ordem').addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-ordem]');
+  if(b&&b.getAttribute('aria-pressed')!=='true')ordenar(b.dataset.ordem);
+});
 document.addEventListener('keydown',ev=>{
   if(ev.altKey||ev.ctrlKey||ev.metaKey||$('salvar').open)return;
   const d={ArrowRight:1,ArrowLeft:-1}[ev.key];if(!d)return;

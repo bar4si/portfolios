@@ -22,12 +22,15 @@ deixa o visitante escolher uma fatia vertical (9:19,5) e recorta no navegador.
 ele, no centro. Fotos com menos de 2160 de altura nao tem versao de celular.
 "celular": false no textos.json dispensa essa versao. "alturas" (opcional) troca as
 alturas do download e da previa: {"papel": 3840, "previa": 1920}, para fotos verticais.
+"datas": true no textos.json leva para a pagina a data em que cada foto foi tirada,
+lida do proprio arquivo (EXIF). Se a foto nao tiver, escreva na foto: "data": "2026-12-05".
 O nome do arquivo vem de "arquivo" na foto (ou do nome da foto, se faltar).
 "grupos" (opcional) divide a galeria: [{"titulo": ..., "fotos": [nomes]}]. A ordem
 da lista e a ordem da pagina; fotos fora de qualquer grupo vao para "Outras", no fim.
 Publicado no GitHub Pages, cada portfolio abre em .../<pasta>/.
 """
 import base64, html, io, json, os, sys
+from datetime import datetime
 from PIL import Image, ImageOps
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
@@ -72,6 +75,16 @@ def foto(pasta, chave, altura, qualidade=82):
     buf = io.BytesIO()
     im.save(buf, "JPEG", quality=qualidade, optimize=True, progressive=True)
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def data_da_foto(pasta, chave):
+    """Data em que images/<chave>.jpg foi tirada, como "2026-12-05T18:22:39", ou None se o arquivo nao disser."""
+    with Image.open(os.path.join(pasta, "images", f"{chave}.jpg")) as im:
+        tirada = im.getexif().get_ifd(0x8769).get(36867)  # DateTimeOriginal: "2026:12:05 18:22:39"
+    try:
+        return datetime.strptime(tirada, "%Y:%m:%d %H:%M:%S").isoformat()
+    except (TypeError, ValueError):
+        return None
 
 
 def papel(pasta, chave, nome, altura=ALTURA_MAX):
@@ -148,6 +161,10 @@ def gerar(nome):
         alturas = textos.get("alturas", {})
         for chave, f in textos["fotos"].items():
             arquivo = f.get("arquivo", chave)
+            if textos.get("datas") and not f.get("data"):
+                f["data"] = data_da_foto(pasta, chave)
+                if not f["data"]:
+                    sys.exit(f'Foto "{chave}" sem data no arquivo: escreva "data": "AAAA-MM-DD" no textos.json.')
             f.update(papel(pasta, chave, arquivo, alturas.get("papel", ALTURA_MAX)))
             f["previa"] = previa(pasta, chave, arquivo, alturas.get("previa", ALTURA_PREVIA))
             cel = celular(pasta, chave, arquivo) if textos.get("celular", True) else None

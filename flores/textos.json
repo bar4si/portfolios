@@ -8,6 +8,7 @@
   },
   "baixar": true,
   "celular": false,
+  "datas": true,
   "alturas": {
     "papel": 3840,
     "previa": 1920
@@ -181,6 +182,17 @@
       "en": {
         "titulo": "Frangipani",
         "legenda": "The sun reaches the flowers and leaves the rest of the plant in the dark."
+      }
+    },
+    "cana-da-india-rubra": {
+      "titulo": "Cana-da-índia amarela e vermelha",
+      "legenda": "Pintas em quase todas as pétalas. Na do alto, o vermelho toma conta.",
+      "arquivo": "bruno-roth-cana-da-india-rubra",
+      "fundo": "#40270a",
+      "cor": "#f8c53c",
+      "en": {
+        "titulo": "Yellow and red canna lily",
+        "legenda": "Spots on almost every petal. On the top one, red takes over."
       }
     },
     "cana-da-india-amarela": {
